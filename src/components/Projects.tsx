@@ -8,18 +8,55 @@ type Project = {
   icon: React.ReactNode;
   accent: string;
   url: string;
+  linkLabel: string;
 };
+
+const githubProfile = 'https://github.com/Arsalash00';
 
 const projects: Project[] = [
   {
-    title: 'Sentiment Analysis & Emoji Generator',
-    subtitle: 'NLP · Text Analysis',
+    title: 'Student Management System',
+    subtitle: 'Academic Operations · Full-Stack',
     description:
-      'A React application that analyzes text and customer reviews, labels sentiment, highlights influential words, and generates emoji ratings. Includes CSV batch analysis and export.',
-    tags: ['React', 'NLP', 'TypeScript', 'CSV'],
+      'A full-featured management platform for handling student records, attendance, grades, and course enrollments. Built with a focus on clean architecture and intuitive workflows.',
+    tags: ['Database', 'CRUD', 'Auth', 'UI/UX'],
+    icon: <span aria-hidden="true">🎓</span>,
+    accent: 'from-[#d4af37] to-[#a67c52]',
+    url: githubProfile,
+    linkLabel: 'Explore GitHub',
+  },
+  {
+    title: 'Sentiment Analysis Emoji Generator',
+    subtitle: 'NLP · Machine Learning',
+    description:
+      'Analyzes text sentiment and generates expressive emoji combinations that reflect the emotional tone. Includes review analysis, CSV batch processing, and sentiment insights.',
+    tags: ['NLP', 'ML', 'React', 'TypeScript'],
     icon: <span aria-hidden="true">😊</span>,
     accent: 'from-[#c8a27a] to-[#3e2723]',
     url: 'https://github.com/Arsalash00/sentiment-analysis-emoji-generator',
+    linkLabel: 'View Repository',
+  },
+  {
+    title: 'Story Time Summary Web App',
+    subtitle: 'Content Summarization',
+    description:
+      'A web application that distills long-form stories into concise, meaningful summaries. Helps readers grasp the essence of any narrative in seconds.',
+    tags: ['Web App', 'Summarization', 'NLP', 'UX'],
+    icon: <span aria-hidden="true">📖</span>,
+    accent: 'from-[#d4af37] to-[#5a3a2a]',
+    url: githubProfile,
+    linkLabel: 'Explore GitHub',
+  },
+  {
+    title: 'Real-Time Face & Eye Detection',
+    subtitle: 'Computer Vision',
+    description:
+      'A browser-based computer vision app that performs real-time face and eye detection using webcams. Leverages modern ML models for smooth, responsive performance.',
+    tags: ['Computer Vision', 'ML', 'Webcam', 'Real-Time'],
+    icon: <span aria-hidden="true">👁️</span>,
+    accent: 'from-[#a67c52] to-[#d4af37]',
+    url: githubProfile,
+    linkLabel: 'Explore GitHub',
   },
   {
     title: 'Weather Data Analysis',
@@ -30,26 +67,7 @@ const projects: Project[] = [
     icon: <span aria-hidden="true">🌦️</span>,
     accent: 'from-[#d4af37] to-[#5a3a2a]',
     url: 'https://github.com/Arsalash00/weather-data-analysis',
-  },
-  {
-    title: 'Portfolio Website Source',
-    subtitle: 'Personal Portfolio · Frontend',
-    description:
-      'The source code for this portfolio website, built with React, Vite, TypeScript, Tailwind CSS, and Framer Motion.',
-    tags: ['React', 'Vite', 'Tailwind', 'Framer Motion'],
-    icon: <span aria-hidden="true">💻</span>,
-    accent: 'from-[#a67c52] to-[#d4af37]',
-    url: 'https://github.com/Arsalash00/My-First-Portfolio',
-  },
-  {
-    title: 'GitHub Profile & Tech Stack',
-    subtitle: 'Profile · Developer Overview',
-    description:
-      'My GitHub profile repository, featuring my developer introduction, technology stack, social links, and GitHub activity overview.',
-    tags: ['GitHub', 'Python', 'Data Science', 'Tools'],
-    icon: <span aria-hidden="true">👨‍💻</span>,
-    accent: 'from-[#d4af37] to-[#a67c52]',
-    url: 'https://github.com/Arsalash00/Arsalash00',
+    linkLabel: 'View Repository',
   },
 ];
 
@@ -74,7 +92,7 @@ export default function Projects() {
             Freshly <span className="italic-serif text-[#c8a27a]">Brewed</span> Work.
           </h2>
           <p className="mt-4 text-[#c8a27a]/70 max-w-xl mx-auto">
-            Explore my work — select any project to view its GitHub repository.
+            Explore my projects — click a card to view its GitHub repository or profile.
           </p>
         </motion.div>
 
@@ -85,7 +103,7 @@ export default function Projects() {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open ${p.title} GitHub repository in a new tab`}
+              aria-label={`Open ${p.title} on GitHub in a new tab`}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -128,7 +146,7 @@ export default function Projects() {
                   </div>
 
                   <span className="shrink-0 inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#d4af37]">
-                    View on GitHub
+                    {p.linkLabel}
                     <span className="w-9 h-9 rounded-full border border-[#a67c52]/40 flex items-center justify-center group-hover:bg-[#d4af37] group-hover:text-[#1a0f0a] group-hover:border-[#d4af37] transition-all" aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
                         <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
